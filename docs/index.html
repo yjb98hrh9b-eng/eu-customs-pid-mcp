@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/banner.png">
+<meta name="description" content="Check Shopify and WooCommerce identifiers privately and estimate EU parcel fees by tariff line.">
+<title>EU Customs 2026 · PID & Fee Validator</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1020px;background:#080f1c;color:#edf5ff;font:16px/1.55 system-ui}nav,.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center}nav{font:13px monospace}a,small,strong{color:#69efd0}h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.04em;margin:24px 0 8px}p,footer{color:#adc0d9}section,article,dialog{border:1px solid #293d59;border-radius:16px;padding:22px;background:#101d31;color:inherit}textarea,input,button{font:inherit;background:#091425;color:inherit;border:1px solid #395170;border-radius:8px;padding:10px;max-width:100%}textarea{width:100%;font:14px/1.6 monospace;margin:14px 0}button{background:#69efd0;color:#092238;font-weight:700;cursor:pointer}button:hover{background:white}input[type=number]{width:105px}output{display:block;white-space:pre-wrap;color:#81f5d9;margin-top:16px;font:15px/1.75 monospace;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}article{display:flex;flex-direction:column}article p{flex:1}dialog{max-width:min(520px,94vw);overflow-wrap:anywhere}dialog::backdrop{background:#020814dd}footer{margin:36px 0;font-size:14px}code{color:#91dafe}
+</style></head><body>
+<nav>
+<a href="https://yjb98hrh9b-eng.github.io/trc20-ops-toolkit/">trc20-ops-toolkit</a>
+<a href="https://yjb98hrh9b-eng.github.io/tron-usdt-mcp/">tron-usdt-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/cleanroom-guard-mcp/">cleanroom-guard-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/sheetforge-mcp/">sheetforge-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/">eu-customs-pid-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/eudr-geojson-mcp/">eudr-geojson-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/">cra-openvex-mcp</a>
+</nav>
+<img src="./banner.png" alt="EU Customs 2026 PID & Fee Validator" style="width:100%;max-width:980px;border-radius:12px;border:1px solid #25344f;margin:14px 0">
+<small>LOCAL CSV CHECK · FREE / MIT · v1.0.0</small>
+<h1>Check a parcel in five seconds.</h1>
+<p>Paste a single order or try a sample. Your file stays in this tab. No uploads, tracking or cookies.</p>
+<section><div class="bar"><button id="sample">Load Synthetic Sample CSV</button><input id="file" aria-label="Choose CSV" type="file" accept=".csv,text/csv"></div>
+<textarea id="csv" rows="6" aria-label="Order CSV" placeholder="SKU,Barcode,NS-PID,M-PID,HS6,Origin_ISO2"></textarea>
+<div class="bar"><label>Parcel € <input type="number" min="0" value="120" id="amount"></label>
+<label>Parcels / month <input type="number" min="1" value="100" id="monthly"></label>
+<button id="run">Check CSV</button></div>
+<output id="report" aria-live="polite">Ready for Shopify or WooCommerce CSV.</output>
+<p>Scenario for 1 Nov 2026 · €2 handling plus €3 duty per line through €150. Above €150 only €2 handling is modeled. Group by HS6 and origin. Missing origins default to TR. Verify applicability, identifier requirements and grouping with your broker before filing.</p></section>
+<h2>Get help with your catalog</h2><div class="grid">
+<article><strong>PID-FIX-07</strong><h3>7 USDT</h3><p>Express Carrier-Ready CSV Repair &amp; Tariff Grouping Report. Preview first.</p><button data-template="01_fix_7">Request preview</button></article>
+<article><strong>PID-PRO-29</strong><h3>29 USDT</h3><p>EU Customs 2026 Pro Pack · bulk CLI, Shopify/WooCommerce €3+€2 script and carrier Excel mapper.</p><button data-template="02_pro_29">Review Pro Pack</button></article>
+<article><strong>PID-SUB-89</strong><h3>89 USDT setup</h3><p>29 USDT monthly · Custom Storefront Audit &amp; Recurring EU Customs Rule Maintenance.</p><button data-template="03_sub_89">Review service</button></article>
+</div>
+<dialog id="checkout"><form method="dialog"><button>Close</button></form>
+<h2 id="plan"></h2><p>Request scope and delivery confirmation first. For Express, approve the preview before paying. Never post catalog data or personal details in public issues.</p>
+<a id="request">Open a public request on GitHub ↗</a>
+<p>Official USDT only · TRON (TRC20)<br>Token contract (do not pay here)<br><code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code></p>
+<strong>Payment address</strong><br><code>TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4</code>
+<p>Transfers are irreversible. Verify the network, token and recipient. Manual settlement only.</p></dialog>
+<footer>EU Customs Ops Automated Studio · AI-assisted development and automated checks. Estimates only. No official affiliation. <a href="https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp">Source &amp; CLI</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function parseCSV(input){
+ const rows=[];let row=[],s='',quoted=false;
+ for(let i=0;i<input.length;i++){
+  const c=input[i];
+  if(c==='"'){
+   if(quoted && input[i+1]==='"'){s+='"';i++}
+   else quoted=!quoted;
+  }else if(!quoted && c===','){row.push(s.trim());s=''}
+  else if(!quoted && /[\r\n]/.test(c)){
+   if(row.length||s.trim())rows.push([...row,s.trim()]);
+   row=[];s='';
+  }else s+=c;
+ }
+ if(quoted)throw Error('Unclosed quote');
+ if(row.length||s.trim())rows.push([...row,s.trim()]);
+ return rows;
+}
+function diagnose(input,amount,monthly){
+ const [header,...rows]=parseCSV(input);
+ if(!rows.length)throw Error('Include headers and at least one product.');
+ if(!Number.isFinite(amount)||amount<0||!Number.isSafeInteger(monthly)||monthly<1)throw Error('Check value and monthly volume.');
+ const names=header.map(x=>x.toUpperCase().replace(/[^A-Z0-9]/g,''));
+ const bad=new Set(['','N/A','NA','0','000','NONE','NULL','-','DEFAULT','TEST']);
+ const counts={INVALID_S_PID_CHECK_DIGIT:0,NO_BARCODE:0,BLACKLISTED_NS_PID:0,BLACKLISTED_M_PID:0,MISSING_HS6:0,INVALID_ORIGIN:0};
+ const keys=new Set(),skus=new Set();
+ rows.forEach((row,i)=>{
+  if(row.length!==names.length)throw Error('Check column count at record '+(i+1));
+  const get=aliases=>aliases.split(' ').map(k=>row[names.indexOf(k)]).find(Boolean)||'';
+  const code=get('SPID VARIANTBARCODE BARCODE GTIN GTINUPCEANORISBN EAN UPC');
+  if(!code||/^no[ -]barcode$/i.test(code))counts.NO_BARCODE++;
+  else if(![8,12,13,14].includes(code.length)||!/^[0-9]+$/.test(code)||[...code].reverse().reduce((n,c,j)=>n+Number(c)*(j%2?3:1),0)%10)counts.INVALID_S_PID_CHECK_DIGIT++;
+  if(bad.has(get('NSPID').toUpperCase()))counts.BLACKLISTED_NS_PID++;
+  if(bad.has(get('MPID').toUpperCase()))counts.BLACKLISTED_M_PID++;
+  const hs=get('HS6 HSCODE VARIANTHSCODE HARMONIZEDSYSTEMCODE'),iso=(get('ORIGINISO2 ORIGIN COUNTRYOFORIGIN VARIANTCOUNTRYOFORIGIN')||'TR').toUpperCase();
+  if(!/^\d{6}$/.test(hs))counts.MISSING_HS6++;
+  if(!/^[A-Z]{2}$/.test(iso))counts.INVALID_ORIGIN++;
+  if(/^\d{6}$/.test(hs)&&/^[A-Z]{2}$/.test(iso)){
+   keys.add(hs+'_'+iso);skus.add(JSON.stringify([hs,iso,get('VARIANTSKU SKU')||i]));
+  }
+ });
+ const rate=amount<=150?5:2,loss=(skus.size-keys.size)*rate;
+ return [rows.length+' records · €'+rate+'/line',...Object.entries(counts).map(([k,v])=>k+'   '+v),
+ 'Classifiable rows only · '+skus.size+' SKU lines €'+skus.size*rate+' → '+keys.size+' grouped €'+keys.size*rate,
+ 'Potential excess €'+loss+'/parcel · €'+loss*monthly+'/month'].join('\n');
+}
+function run(){try{el('report').textContent=diagnose(el('csv').value,el('amount').valueAsNumber,el('monthly').valueAsNumber)}catch(e){el('report').textContent=e.message}}
+el('sample').onclick=()=>{el('csv').value='SKU,Barcode,NS-PID,M-PID,HS6,Origin_ISO2\nA,96385074,NS-A,MP-A,610910,TR\nB,96385075,TEST,NA,610910,TR\nC,,NS-C,MP-C,,FR';run()};
+el('file').onchange=async e=>{if(e.target.files.length){el('csv').value=await e.target.files[0].text();run()}};
+el('run').onclick=run;
+for(const id of ['csv','monthly','amount'])el(id).oninput=run;
+document.querySelectorAll('article button').forEach(b=>b.onclick=()=>{
+ el('plan').textContent=b.parentNode.querySelector('strong').textContent+' · '+b.parentNode.querySelector('h3').textContent+(b.dataset.template==='03_sub_89'?' + 29 USDT monthly':'');
+ el('request').href='https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp/issues/new?template='+b.dataset.template+'.yml';
+ el('checkout').showModal();
+});
+</script></body></html>

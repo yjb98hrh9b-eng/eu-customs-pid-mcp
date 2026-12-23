@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu-customs-pid-mcp"
+version = "1.0.0"
+description = "Local catalog identifier checks and parcel fee scenarios"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+eu-customs-pid-mcp = "eu_customs_pid_mcp:main"
+
+[tool.setuptools]
+py-modules = ["eu_customs_pid_mcp"]
