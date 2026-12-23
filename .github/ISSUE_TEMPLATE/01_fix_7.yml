@@ -1,14 +1,14 @@
 name: "PID-FIX-07"
-description: "CSV repair and grouping preview, 7 USDT after approval"
+description: "CSV repair and tariff-grouping report, 7 USDT (TRC20) paid in advance before custom work"
 title: "[PID-FIX-07] Service request"
 body:
   - type: markdown
     attributes:
-      value: "Public request at https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp. Use synthetic examples only. Omit customer, contact and payment details. Await scope and delivery confirmation before payment."
+      value: "Public request at https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp. Use synthetic examples only. Omit customer, contact and payment secrets. Confirm scope first; custom production starts only after verified advance USDT (TRC20) payment (free browser CSV check is available on the storefront). Technical pre-check only — not legal advice or customs clearance approval."
   - type: textarea
     id: scope
     attributes:
       label: Store platform, approximate row count and requested outcome
-      description: "CSV repair and grouping preview, 7 USDT after approval"
+      description: "CSV repair and tariff-grouping report — 7 USDT (TRC20) before custom production"
     validations:
       required: true

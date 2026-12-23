@@ -19,4 +19,4 @@ Launch the script without arguments for stdio MCP. After initialization, send on
 {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"repair_carrier_csv","arguments":{"csv_path":"products.csv","output_csv_path":"reviewed.csv"}}}
 ~~~
 
-Report issues, proposed IDs and unresolved fields. Confirm origin, Y081 eligibility, manufacturer identifiers and tariff classification before filing. Calculate each parcel separately. Describe €5/line through €150 and €2 handling above that as scenario assumptions. Never infer legal compliance from checksum success.
+Report issues, proposed IDs and unresolved fields. Confirm origin, Y081 eligibility, real supplier/manufacturer identifiers, and full 8/10-digit CN/TARIC classification and procedure code before filing (HS6+origin grouping is only a simplified estimator). Reference acts: Regulation (EU) 2026/2108 and Delegated Regulation (EU) 2026/2152 (EUR 2 non-refundable Union Handling Fee from 1 Nov 2026; temporary EUR 3 B2C duty <= EUR 150 from 1 Jul 2026). Calculate each parcel separately. Never infer legal compliance, broker approval, or customs clearance guarantee from checksum or CSV check success.

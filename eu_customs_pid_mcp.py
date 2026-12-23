@@ -1,4 +1,15 @@
-"""Offline catalog diagnostics and illustrative parcel fees."""
+"""Offline catalog diagnostics and simplified EU parcel fee estimator.
+
+Primary EU acts cited for pre-filing reference:
+- Regulation (EU) 2026/2108 and Commission Delegated Regulation (EU) 2026/2152
+  (EUR 2 non-refundable Union Handling Fee per import declaration tariff line from 1 Nov 2026).
+- Temporary EUR 3 flat customs duty on B2C consignments <= EUR 150 from 1 Jul 2026.
+
+Technical diagnostics only: HS6 + Origin_ISO2 grouping is a simplified estimator,
+synthetic NS-PID/M-PID proposals are internal placeholders (never official manufacturer IDs
+without supplier verification), and checks do NOT constitute legal advice, customs broker
+sign-off, guaranteed compliance, or customs clearance approval.
+"""
 import argparse
 import csv
 import json

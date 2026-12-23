@@ -28,8 +28,16 @@ A,Example,96385074,DEFAULT,NA,610910,TR
 
 Variant SKU, Variant Barcode, WooCommerce GTIN, Vendor/Brand and HS Code aliases are supported. Missing origins default to TR. Generated NS-PID and M-PID values are internal proposals. Verify against manufacturer records. The carrier export contains SKU, Origin_ISO2, HS6, S-PID, NS-PID, M-PID, LineKey and Review. It leaves invalid barcodes, missing classifications and unknown manufacturer IDs blank when no usable vendor exists. Review flagged records, confirm carrier mapping and check Y081 eligibility independently. GTIN checksum validation cannot verify assignment.
 
-## Scenario assumptions
+## Primary-source regulatory context & qualifications
 
-The supplied 1 November 2026 scenario references Regulation (EU) 2026/2152. Its legal scope, effective date and mandatory identifier rules have not been independently verified. Confirm with [EUR-Lex](https://eur-lex.europa.eu/) and your broker. For one consignment, compare distinct SKUs within each HS6_origin pair against one line per pair. Missing SKUs count separately. Assume €2 Union handling per line plus €3 duty through €150 inclusive. Above €150 the estimate covers only €2 handling. VAT, ordinary duties, exceptions and other fees are excluded. Monthly estimates repeat the same order.
+Reference acts consulted on EUR-Lex / European Commission portals:
+- **Regulation (EU) 2026/2108** & **Commission Delegated Regulation (EU) 2026/2152** — establish the **EUR 2 non-refundable Union Handling Fee** per import customs declaration tariff line item from **1 November 2026** (no value threshold).
+- Temporary **EUR 3 flat customs duty** applies to B2C consignments valued `<= EUR 150` from **1 July 2026**.
 
-EU Customs Ops Automated Studio uses AI-assisted development and automated checks. The [storefront](https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/) lists optional paid services. Request confirmation before payment. Public issues must contain synthetic examples only.
+**Important qualifications (no legal certification):**
+- Grouping by `HS6_origin` is a **simplified technical pre-filing estimator** only. Actual customs declaration tariff-line grouping depends on full 8/10-digit CN/TARIC code, customs procedure code, H7/IOSS vs H1 schema, and member-state/carrier/broker filing rules.
+- Generated `NS-PID` and `M-PID` strings are **internal placeholders only** — never official manufacturer identifiers unless verified against supplier documentation.
+- Missing SKUs count separately. Assume €2 Union handling per line plus €3 duty through €150 inclusive; above €150 only €2 handling is modeled. VAT, ordinary duties, exemptions, and other carrier/broker fees are excluded. Monthly estimates repeat the same parcel.
+- Passing local checksum or CSV checks **does NOT constitute legal advice, customs broker sign-off, guaranteed compliance, or customs clearance approval**. Confirm with [EUR-Lex](https://eur-lex.europa.eu/) and your licensed customs broker before filing.
+
+EU Customs Ops Automated Studio uses AI-assisted development and automated checks. The [storefront](https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/) lists optional paid services. **Payment-first policy:** confirm scope first; custom production starts only after verified advance USDT (TRC20) payment (the browser CSV check is free). Public issues must contain synthetic examples only.
