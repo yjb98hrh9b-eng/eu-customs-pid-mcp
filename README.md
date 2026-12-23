@@ -1,12 +1,14 @@
 # eu-customs-pid-mcp 1.0.0
 
-Local Shopify and WooCommerce catalog checks, fee estimates and CSV repair previews. MIT open core, Python 3.10+, no runtime dependencies.
+Local Shopify and WooCommerce catalog checks, fee estimates and CSV repair previews. MIT, Python 3.10+, no runtime dependencies.
 
-[Try the local browser diagnostic](https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/) · [Repository](https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp)
+[Technical documentation](https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/) · [MIT license](LICENSE)
+
+> MIT open-source technical documentation and offline demo only. This GitHub Pages site does not host a storefront, process orders, or facilitate payments. AI-assisted automated engineering workflow.
 
 ## Quick start
 
-Run from the checkout. The installed console command is also available as eu-customs-pid-mcp.
+Run from the repository directory. The installed console command is also available as eu-customs-pid-mcp.
 
 ~~~sh
 python3 eu_customs_pid_mcp.py --self-test
@@ -39,5 +41,3 @@ Reference acts consulted on EUR-Lex / European Commission portals:
 - Generated `NS-PID` and `M-PID` strings are **internal placeholders only** — never official manufacturer identifiers unless verified against supplier documentation.
 - Missing SKUs count separately. Assume €2 Union handling per line plus €3 duty through €150 inclusive; above €150 only €2 handling is modeled. VAT, ordinary duties, exemptions, and other carrier/broker fees are excluded. Monthly estimates repeat the same parcel.
 - Passing local checksum or CSV checks **does NOT constitute legal advice, customs broker sign-off, guaranteed compliance, or customs clearance approval**. Confirm with [EUR-Lex](https://eur-lex.europa.eu/) and your licensed customs broker before filing.
-
-EU Customs Ops Automated Studio uses AI-assisted development and automated checks. The [storefront](https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/) lists optional paid services. **Payment-first policy:** confirm scope first; custom production starts only after verified advance USDT (TRC20) payment (the browser CSV check is free). Public issues must contain synthetic examples only.
