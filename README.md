@@ -41,3 +41,23 @@ Reference acts consulted on EUR-Lex / European Commission portals:
 - Generated `NS-PID` and `M-PID` strings are **internal placeholders only** — never official manufacturer identifiers unless verified against supplier documentation.
 - Missing SKUs count separately. Assume €2 Union handling per line plus €3 duty through €150 inclusive; above €150 only €2 handling is modeled. VAT, ordinary duties, exemptions, and other carrier/broker fees are excluded. Monthly estimates repeat the same parcel.
 - Passing local checksum or CSV checks **does NOT constitute legal advice, customs broker sign-off, guaranteed compliance, or customs clearance approval**. Confirm with [EUR-Lex](https://eur-lex.europa.eu/) and your licensed customs broker before filing.
+
+---
+
+## Managed 24h Batch Audits & Commercial Integration (AutoOps Studio)
+
+Need a turnkey 24-hour batch run, custom automation adapter, or zero-macro Excel deliverable built on top of this MIT tool?
+
+**EU Customs Low-Value Parcel PID & Tariff Preflight**
+
+| Fixed-Price Package | Included Deliverable (24h turnaround) |
+|---|---|
+| **Tier 1 — Express Check ($29 / 24h)** | Preflight check up to 100 shipment CSV rows for format/checksum gaps and duty-scenario flags. |
+| **Tier 2 — Batch Audit ($49 / 24h)** | Up to 500 rows cleaned + exception report + itemized EUR 150 parcel scenario table. |
+| **Tier 3 — Reusable Register ($129 / 24h)** | Zero-macro formula `.xlsx` EU parcel preflight workbook + integration guide & schema validation. |
+
+- **How ordering works (no upfront risk to either side):**
+  1. Open a structured **[24h Commercial Service Request](https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp/issues/new?template=commercial_service_request.yml)** or email **`24vivo@proton.me`** (`Subject: eu-customs-pid-mcp — Tier`).
+  2. Receive written scope confirmation + a locked invoice reference (`A-ORD-...`) supporting **`USDT (TRC20)`** directly or multi-chain **`USDC` (Base / Solana / Arbitrum / Polygon / Ethereum), `BTC`, `ETH`, `SOL`** via non-custodial settlement.
+  3. **Custom production starts only after written scope agreement and verified prepayment.**
+- **Disclosure:** AutoOps Studio is an async-only, AI-assisted engineering studio delivering deterministic, test-verified outputs (no voice/video calls; no legal/regulatory certification).

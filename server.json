@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.yjb98hrh9b-eng/eu-customs-pid-mcp",
+  "title": "EU Customs PID & Parcel MCP",
+  "description": "Local MCP for EU parcel ID checksums, catalog checks, and low-value fee scenarios.",
+  "version": "1.0.0",
+  "websiteUrl": "https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/",
+  "repository": {
+    "url": "https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/yjb98hrh9b-eng/eu-customs-pid-mcp/main/assets/logo-400x400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/yjb98hrh9b-eng/eu-customs-pid-mcp/releases/download/v1.0.0/eu-customs-pid-mcp.mcpb",
+      "fileSha256": "cc6dea2ea9446c693458ab046e8b38b8541bf0397e615d2c80cf27caea892a51",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
