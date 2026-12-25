@@ -1,4 +1,6 @@
 # eu-customs-pid-mcp 1.0.0
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yjb98hrh9b-eng-eu-customs-pid-mcp-a9589260/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yjb98hrh9b-eng-eu-customs-pid-mcp-a9589260)
+
 
 Local Shopify and WooCommerce catalog checks, fee estimates and CSV repair previews. MIT, Python 3.10+, no runtime dependencies.
 
